@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quickbooks-approval-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // nodejs_compat: the MCP handler uses AsyncLocalStorage.
+  // global_fetch_strictly_public: required by workers-oauth-provider when CIMD is enabled.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+
+  // Workers Logs: keeps the per-call audit lines searchable in the dashboard.
+  "observability": { "enabled": true },
+
+  // Encrypted QuickBooks tokens, proposals, sessions and the audit trail.
+  "durable_objects": { "bindings": [{ "name": "VAULT", "class_name": "AccountingVault" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AccountingVault"] }],
+
+  // Storage for Claude's OAuth grants (workers-oauth-provider).
+  // Create with: npx wrangler kv namespace create OAUTH_KV   then paste the id here.
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }],
+
+  // 60 calls per minute per person.
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }],
+
+  // Non-secret settings. Secrets (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, QB_CLIENT_ID,
+  // QB_CLIENT_SECRET, TOKEN_ENCRYPTION_KEY) are set with `wrangler secret put`, never here.
+  "vars": {
+    "ALLOWED_EMAILS": "you@example.com",
+    "ALLOWED_DOMAIN": "",
+    "APPROVER_EMAILS": "you@example.com",
+    "QB_ENVIRONMENT": "sandbox",
+    "QB_REALM_ID": "REPLACE_WITH_COMPANY_ID",
+    "POSTING_ENABLED": "false",
+    "MAX_AMOUNT": "10000"
+  }
+}
