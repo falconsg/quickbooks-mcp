@@ -14,7 +14,7 @@ import { type QuickBooksClient, READABLE, REPORTS } from '../quickbooks/client';
 import { QuickBooksError } from '../quickbooks/errors';
 import type { RateLimiter } from '../rate-limit';
 
-export const SERVER_NAME = 'quickbooks-approval-mcp';
+export const SERVER_NAME = 'quickbooks-mcp';
 export const SERVER_VERSION = '1.0.0';
 
 export const SERVER_INSTRUCTIONS = [

@@ -1,6 +1,6 @@
-# QuickBooks for Claude, with approval before posting
+# QuickBooks MCP server, with approval before posting
 
-A remote [MCP](https://modelcontextprotocol.io) server that lets Claude read a QuickBooks Online company and **propose** expenses and deposits. Nothing reaches the books until a person approves it on a web page.
+A remote QuickBooks [MCP](https://modelcontextprotocol.io) server that lets Claude read a QuickBooks Online company and **propose** expenses and deposits. Nothing reaches the books until a person approves it on a web page.
 
 Built by Falcon Software Group ([falconsg.com](https://falconsg.com)), as a public demo. All names and amounts in this repository are made up.
 

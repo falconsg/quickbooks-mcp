@@ -1,5 +1,5 @@
 {
-  "name": "quickbooks-approval-mcp",
+  "name": "quickbooks-mcp",
   "version": "1.0.0",
   "description": "Remote MCP server on Cloudflare Workers that lets Claude read QuickBooks Online and propose transactions. A person approves each one before it is posted.",
   "author": "Falcon Software Group (falconsg.com)",
